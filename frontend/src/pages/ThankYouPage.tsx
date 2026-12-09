@@ -14,9 +14,9 @@ export default function ThankYouPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const sessionId = searchParams.get('session_id');
-  const billCode = searchParams.get('billcode');
-  const statusId = searchParams.get('status_id');
+  const sessionId = getLastQueryParam(searchParams, 'session_id');
+  const billCode = getLastQueryParam(searchParams, 'billcode');
+  const statusId = getLastQueryParam(searchParams, 'status_id');
   const [verified, setVerified] = useState(false);
   const [checking, setChecking] = useState(!!sessionId || !!billCode);
   const [requesting, setRequesting] = useState(false);
@@ -28,7 +28,7 @@ export default function ThankYouPage() {
     fetch(`${API}/api/checkout/session/${sessionId}`)
       .then(res => res.text().then((text) => (text ? safeParseJson(text) : {})))
       .then(session => {
-        if (!cancelled && session.payment_status === 'paid') {
+        if (!cancelled && session.paymentStatus === 'paid') {
           setVerified(true);
           clearCheckoutDraft();
         }
@@ -45,22 +45,19 @@ export default function ThankYouPage() {
       setChecking(false);
       return;
     }
-    if (statusId === '1') {
-      setVerified(true);
-      clearCheckoutDraft();
-      setChecking(false);
-      return;
-    }
-    if (statusId && statusId !== '1') {
+    if (statusId === '3') {
       navigate(`/payment-failed?${searchParams.toString()}`, { replace: true });
       return;
     }
+
+    let attempts = 0;
+    const maxAttempts = 10;
 
     const poll = async () => {
       try {
         const res = await fetch(`${API}/api/payment/toyyipay-status?billCode=${billCode}`);
         const data = await res.json();
-        if (data.payment_status === 'paid') {
+        if (data.paymentStatus === 'paid') {
           setVerified(true);
           clearCheckoutDraft();
           setChecking(false);
@@ -70,10 +67,21 @@ export default function ThankYouPage() {
       return false;
     };
 
-    poll();
+    poll().then(done => {
+      attempts += 1;
+      if (!done && attempts >= maxAttempts) {
+        navigate(`/payment-timeout?${searchParams.toString()}`, { replace: true });
+      }
+    });
     const id = setInterval(async () => {
       const done = await poll();
-      if (done) clearInterval(id);
+      attempts += 1;
+      if (done) {
+        clearInterval(id);
+      } else if (attempts >= maxAttempts) {
+        clearInterval(id);
+        navigate(`/payment-timeout?${searchParams.toString()}`, { replace: true });
+      }
     }, 3000);
     pollRef.current = id;
 
@@ -117,15 +125,15 @@ export default function ThankYouPage() {
       <section className="container-main pt-20 pb-16">
         <div className="max-w-[560px] mx-auto">
           <div className="text-center animate-fade-up">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full gradient-green mb-6 shadow-lg shadow-green/20">
-              <Check size={40} className="text-white" />
+            <div className={`inline-flex items-center justify-center w-20 h-20 rounded-full mb-6 shadow-lg ${verified ? 'gradient-green shadow-green/20' : 'bg-amber-500 shadow-amber-500/20'}`}>
+              {verified ? <Check size={40} className="text-white" /> : <Loader size={40} className="text-white animate-spin" />}
             </div>
 
             <h1 className="clamp-heading-md mb-3">
-              {t('thankYou.heading')}
+              {verified ? t('thankYou.heading') : t('thankYou.verifyingHeading')}
             </h1>
             <p className="text-muted text-lg mb-10 leading-relaxed">
-              {t('thankYou.subtitle')}
+              {verified ? t('thankYou.subtitle') : t('thankYou.verifyingSubtitle')}
             </p>
 
             {checking ? (
@@ -199,4 +207,9 @@ function safeParseJson(text: string): any {
   } catch {
     return {};
   }
+}
+
+function getLastQueryParam(params: URLSearchParams, key: string): string | null {
+  const values = params.getAll(key).filter(value => value && !value.includes('{') && !value.includes('}'));
+  return values.length ? values[values.length - 1] : null;
 }

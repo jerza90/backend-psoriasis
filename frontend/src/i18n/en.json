@@ -608,6 +608,8 @@
   "thankYou": {
     "heading": "Thank You for Your Purchase!",
     "subtitle": "Your transaction was successful. Your ebook is ready to download.",
+    "verifyingHeading": "Checking your payment",
+    "verifyingSubtitle": "Please wait while we confirm your payment. We will only release the ebook after payment is confirmed.",
     "verifying": "Verifying your payment...",
     "emailNotice": "Your download link will be sent to your email shortly.",
     "downloadCta": "Download Your Ebook (PDF)",

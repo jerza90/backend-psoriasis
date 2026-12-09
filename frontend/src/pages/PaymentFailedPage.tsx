@@ -1,21 +1,11 @@
-import { useEffect } from 'react';
 import { AlertTriangle, ArrowLeft, RefreshCcw } from 'lucide-react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Topbar from '../components/Topbar';
 import Footer from '../components/Footer';
 
 export default function PaymentFailedPage() {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const billCode = searchParams.get('billcode');
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      navigate('/checkout?resume=1', { replace: true });
-    }, 7000);
-
-    return () => window.clearTimeout(timer);
-  }, [navigate]);
+  const billCode = getLastQueryParam(searchParams, 'billcode');
 
   return (
     <div className="min-h-screen">
@@ -51,7 +41,7 @@ export default function PaymentFailedPage() {
               </Link>
             </div>
             <p className="text-xs text-muted/60 mt-5">
-              Anda akan dibawa semula ke checkout secara automatik dalam beberapa saat.
+              Maklumat checkout anda disimpan. Anda boleh cuba semula bila-bila masa.
             </p>
           </div>
         </div>
@@ -60,4 +50,9 @@ export default function PaymentFailedPage() {
       <Footer />
     </div>
   );
+}
+
+function getLastQueryParam(params: URLSearchParams, key: string): string | null {
+  const values = params.getAll(key).filter(value => value && !value.includes('{') && !value.includes('}'));
+  return values.length ? values[values.length - 1] : null;
 }

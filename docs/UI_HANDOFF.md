@@ -226,7 +226,7 @@ Follow SediaNikah's stack:
 | Routing | react-router-dom |
 | Icons | Lucide icons |
 | Styling | CSS modules or Tailwind (designer's choice) |
-| Deployment | Vercel |
+| Deployment | Netlify |
 
 ---
 
