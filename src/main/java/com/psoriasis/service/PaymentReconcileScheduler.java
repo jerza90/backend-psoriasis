@@ -21,7 +21,7 @@ public class PaymentReconcileScheduler {
         this.toyyibPayService = toyyibPayService;
     }
 
-    @Scheduled(cron = "${app.reconcile.cron:0 0 3 * * *}")
+    @Scheduled(cron = "${app.reconcile.cron:0 */5 * * * *}")
     public void reconcilePaidOrders() {
         if (!running.compareAndSet(false, true)) {
             log.warn("Payment reconcile already running; skipping scheduled run");

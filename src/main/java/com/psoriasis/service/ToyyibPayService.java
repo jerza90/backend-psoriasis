@@ -68,9 +68,6 @@ public class ToyyibPayService {
     @Value("${frontend.url}")
     private String frontendUrl;
 
-    @Value("${app.test-emails:}")
-    private String testEmails;
-
     private final PaymentOrderRepository orderRepository;
     private final EbookDeliveryService deliveryService;
     private final AffiliateService affiliateService;
@@ -265,7 +262,17 @@ public class ToyyibPayService {
             return order;
         }
 
-        Map<String, Object> tx = transactions.get(0);
+        Map<String, Object> tx = selectSuccessfulTransaction(transactions);
+        boolean wasUnpaid = !"Paid".equals(order.getPaymentStatus());
+
+        if (tx == null) {
+            log.info("ToyyibPay bill {} has no successful transaction yet; available transaction count={}", billCode, transactions.size());
+            if (wasUnpaid) {
+                order.setPaymentStatus("Unpaid");
+            }
+            orderRepository.save(order);
+            return order;
+        }
 
         order.setRefNo((String) tx.get("billpaymentInvoiceNo"));
         order.setPaymentChannel((String) tx.get("billpaymentChannel"));
@@ -280,10 +287,7 @@ public class ToyyibPayService {
             order.setTransactionCharge(new BigDecimal(charge.toString()));
         }
 
-        String statusId = String.valueOf(tx.getOrDefault("billpaymentStatus", "0"));
-        boolean wasUnpaid = "Unpaid".equals(order.getPaymentStatus());
-        boolean isPaid = "1".equals(statusId);
-        order.setPaymentStatus(isPaid ? "Paid" : "Unpaid");
+        order.setPaymentStatus("Paid");
 
         if (tx.containsKey("billTo")) order.setCustomerName((String) tx.get("billTo"));
         if (tx.containsKey("billEmail")) order.setCustomerEmail((String) tx.get("billEmail"));
@@ -299,22 +303,45 @@ public class ToyyibPayService {
             }
         }
 
-        if (wasUnpaid && isPaid) {
-            order.setStatus("Completed");
-            orderRepository.save(order);
-            if (order.getReferralCode() != null && order.getAffiliateId() == null) {
-                affiliateService.trackConversion(order.getReferralCode(), order);
-            }
-            if (deliverEmail) {
-                deliveryService.generateAndSend(order);
-            } else {
-                deliveryService.generateDownloadToken(order);
-            }
-            return order;
+        order.setStatus("Completed");
+        orderRepository.save(order);
+        if (wasUnpaid && order.getReferralCode() != null && order.getAffiliateId() == null) {
+            affiliateService.trackConversion(order.getReferralCode(), order);
+        }
+        if (deliverEmail && deliveryService.needsEmailDelivery(order)) {
+            deliveryService.generateAndSend(order);
+        } else if (!deliverEmail && deliveryService.needsFreshDownloadToken(order)) {
+            deliveryService.generateDownloadToken(order);
         }
 
-        orderRepository.save(order);
         return order;
+    }
+
+    static Map<String, Object> selectSuccessfulTransaction(List<Map<String, Object>> transactions) {
+        Map<String, Object> selected = null;
+        LocalDateTime selectedDate = null;
+        for (Map<String, Object> transaction : transactions) {
+            if (!"1".equals(String.valueOf(transaction.getOrDefault("billpaymentStatus", "0")))) {
+                continue;
+            }
+            LocalDateTime transactionDate = parsePaymentDate(transaction.get("billPaymentDate"));
+            if (selected == null || (transactionDate != null && (selectedDate == null || transactionDate.isAfter(selectedDate)))) {
+                selected = transaction;
+                selectedDate = transactionDate;
+            }
+        }
+        return selected;
+    }
+
+    private static LocalDateTime parsePaymentDate(Object value) {
+        if (value == null || value.toString().isBlank()) {
+            return null;
+        }
+        try {
+            return LocalDateTime.parse(value.toString(), DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     public PaymentReconcileResponseDTO reconcilePendingOrders() {
@@ -328,22 +355,14 @@ public class ToyyibPayService {
 
         for (PaymentOrder order : pending) {
             String billCode = order.getBillCode();
-            boolean testOrder = isTestOrder(order);
             try {
-                checkPaymentStatus(billCode, !testOrder);
+                checkPaymentStatus(billCode, true);
                 PaymentOrder updated = orderRepository.findByBillCode(billCode).orElse(order);
                 if ("Paid".equals(updated.getPaymentStatus())) {
-                    if (testOrder) {
-                        skippedTests++;
-                        items.add(new PaymentReconcileResponseDTO.Item(
-                                order.getOrderRef(), billCode, order.getCustomerEmail(),
-                                "PAID", "Test order marked paid; email skipped"));
-                    } else {
-                        paid++;
-                        items.add(new PaymentReconcileResponseDTO.Item(
-                                order.getOrderRef(), billCode, order.getCustomerEmail(),
-                                "PAID", "Paid and delivered"));
-                    }
+                    paid++;
+                    items.add(new PaymentReconcileResponseDTO.Item(
+                            order.getOrderRef(), billCode, order.getCustomerEmail(),
+                            "PAID", "Paid and delivered"));
                 } else {
                     items.add(new PaymentReconcileResponseDTO.Item(
                             order.getOrderRef(), billCode, order.getCustomerEmail(),
@@ -359,19 +378,6 @@ public class ToyyibPayService {
         }
 
         return new PaymentReconcileResponseDTO(items.size(), paid, errors, skippedTests, items);
-    }
-
-    private boolean isTestOrder(PaymentOrder order) {
-        if (order == null) return false;
-        if (order.getOrderRef() != null && order.getOrderRef().startsWith("MOCK")) return true;
-        if (order.getProductName() != null && order.getProductName().contains("Test Discount")) return true;
-        String email = order.getCustomerEmail();
-        if (email == null || email.isBlank()) return false;
-        String normalized = email.trim();
-        for (String t : testEmails.split(",")) {
-            if (!t.isBlank() && t.trim().equalsIgnoreCase(normalized)) return true;
-        }
-        return false;
     }
 
     private String encode(String value) {

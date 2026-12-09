@@ -47,21 +47,43 @@ public class EbookDeliveryService {
     }
 
     public void generateAndSend(PaymentOrder order) {
-        generateDownloadToken(order);
+        if (needsFreshDownloadToken(order)) {
+            generateDownloadToken(order);
+        }
 
         String downloadLink = downloadBaseUrl + "/" + order.getDownloadToken();
 
-        try {
-            emailService.sendReceiptEmail(order.getCustomerEmail(), order.getProductName(), downloadLink);
-        } catch (Exception e) {
-            log.error("Failed to send customer purchase email for order {} to {}", order.getOrderRef(), order.getCustomerEmail(), e);
+        if (needsReceiptEmailDelivery(order)) {
+            try {
+                emailService.sendReceiptEmail(order.getCustomerEmail(), order.getProductName(), downloadLink);
+                order.setReceiptEmailSentAt(LocalDateTime.now());
+                orderRepository.save(order);
+            } catch (Exception e) {
+                log.error("Failed to send customer purchase email for order {} to {}", order.getOrderRef(), order.getCustomerEmail(), e);
+            }
         }
 
-        try {
-            emailService.sendOrderNotificationEmail(order, downloadLink);
-        } catch (Exception e) {
-            log.error("Failed to send admin order notification for order {}", order.getOrderRef(), e);
+        if (order.getOrderNotificationSentAt() == null) {
+            try {
+                emailService.sendOrderNotificationEmail(order, downloadLink);
+                order.setOrderNotificationSentAt(LocalDateTime.now());
+                orderRepository.save(order);
+            } catch (Exception e) {
+                log.error("Failed to send admin order notification for order {}", order.getOrderRef(), e);
+            }
         }
+    }
+
+    public boolean needsReceiptEmailDelivery(PaymentOrder order) {
+        return order != null
+                && order.getCustomerEmail() != null
+                && !order.getCustomerEmail().isBlank()
+                && order.getReceiptEmailSentAt() == null;
+    }
+
+    public boolean needsEmailDelivery(PaymentOrder order) {
+        return needsReceiptEmailDelivery(order)
+                || (order != null && order.getOrderNotificationSentAt() == null);
     }
 
     public void generateDownloadToken(PaymentOrder order) {

@@ -78,7 +78,7 @@ public class PaymentController {
         if (!"Paid".equals(order.getPaymentStatus())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Payment not completed");
         }
-        if (deliveryService.needsFreshDownloadToken(order)) {
+        if (deliveryService.needsFreshDownloadToken(order) || deliveryService.needsEmailDelivery(order)) {
             deliveryService.generateAndSend(order);
         }
         return new DownloadUrlResponseDTO(order.getDownloadToken());
