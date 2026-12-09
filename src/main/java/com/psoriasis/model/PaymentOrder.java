@@ -40,6 +40,8 @@ public class PaymentOrder {
     private Integer downloadCount;
     private Integer maxDownloads;
     private LocalDateTime tokenExpiresAt;
+    private LocalDateTime receiptEmailSentAt;
+    private LocalDateTime orderNotificationSentAt;
 
     private String referralCode;
     private Long affiliateId;
@@ -101,6 +103,10 @@ public class PaymentOrder {
     public void setMaxDownloads(Integer maxDownloads) { this.maxDownloads = maxDownloads; }
     public LocalDateTime getTokenExpiresAt() { return tokenExpiresAt; }
     public void setTokenExpiresAt(LocalDateTime tokenExpiresAt) { this.tokenExpiresAt = tokenExpiresAt; }
+    public LocalDateTime getReceiptEmailSentAt() { return receiptEmailSentAt; }
+    public void setReceiptEmailSentAt(LocalDateTime receiptEmailSentAt) { this.receiptEmailSentAt = receiptEmailSentAt; }
+    public LocalDateTime getOrderNotificationSentAt() { return orderNotificationSentAt; }
+    public void setOrderNotificationSentAt(LocalDateTime orderNotificationSentAt) { this.orderNotificationSentAt = orderNotificationSentAt; }
     public String getReferralCode() { return referralCode; }
     public void setReferralCode(String referralCode) { this.referralCode = referralCode; }
     public Long getAffiliateId() { return affiliateId; }

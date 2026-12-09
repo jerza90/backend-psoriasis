@@ -176,7 +176,7 @@ public class CheckoutService {
         if (!"Paid".equals(order.getPaymentStatus())) {
             throw new RuntimeException("Payment not completed");
         }
-        if (deliveryService.needsFreshDownloadToken(order)) {
+        if (deliveryService.needsFreshDownloadToken(order) || deliveryService.needsEmailDelivery(order)) {
             deliveryService.generateAndSend(order);
         }
         return downloadBaseUrl + "/" + order.getDownloadToken();
