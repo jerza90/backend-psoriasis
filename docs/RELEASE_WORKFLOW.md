@@ -11,7 +11,7 @@ Use `fix/local-dev-cors` only for local development. Keep it out of production d
 3. Make sure the production env file has real values:
    - Keep production secrets in the untracked repo-root `.env` file.
    - Fly backend: Stripe live keys, ToyyibPay live keys, Supabase `DATABASE_URL`, frontend URL.
-   - Vercel frontend: `VITE_API_URL` only if you want to override the default Fly URL.
+   - Netlify frontend: `VITE_API_URL` only if you want to override the default Fly URL.
 4. Build locally if you want a fast fail:
    - `mvn -q -DskipTests compile`
    - `cd frontend && npm run build`
@@ -29,7 +29,7 @@ That script will:
 1. Import Fly secrets from the untracked `.env`
 2. Deploy the backend with `fly deploy`
 3. Build the frontend
-4. Deploy the frontend with `vercel --prod`
+4. Deploy the frontend with `netlify deploy --prod --dir=dist`
 5. Run the smoke test
 
 Optional environment variables for the smoke test portion:

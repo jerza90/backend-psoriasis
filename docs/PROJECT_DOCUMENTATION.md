@@ -359,9 +359,9 @@ cd frontend && npm run dev
 
 ## 10. Deployment
 
-### Frontend (Vercel)
+### Frontend (Netlify)
 ```bash
-cd frontend && npm run build && vercel --prod
+cd frontend && npm run build && netlify deploy --prod --dir=dist
 ```
 
 Production domain:

@@ -608,6 +608,8 @@
   "thankYou": {
     "heading": "Terima Kasih atas Pembelian Anda!",
     "subtitle": "Transaksi anda berjaya. E-book anda sedia untuk muat turun.",
+    "verifyingHeading": "Menyemak pembayaran anda",
+    "verifyingSubtitle": "Sila tunggu sementara kami mengesahkan pembayaran. E-book hanya akan dihantar selepas pembayaran disahkan.",
     "verifying": "Mengesahkan pembayaran anda...",
     "emailNotice": "Pautan muat turun akan dihantar ke e-mel anda sebentar lagi.",
     "downloadCta": "Muat Turun E-book Anda (PDF)",

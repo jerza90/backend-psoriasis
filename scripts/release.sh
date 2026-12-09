@@ -23,8 +23,8 @@ fly deploy
 echo "Building frontend"
 (cd "$ROOT_DIR/frontend" && npm run build)
 
-echo "Deploying frontend to Vercel"
-(cd "$ROOT_DIR/frontend" && vercel --prod)
+echo "Deploying frontend to Netlify"
+(cd "$ROOT_DIR/frontend" && netlify deploy --prod --dir=dist)
 
 echo "Running release smoke test"
 "$ROOT_DIR/scripts/check-release.sh"

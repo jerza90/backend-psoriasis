@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-FRONTEND_URL="${FRONTEND_URL:-https://frontend-eta-seven-55.vercel.app}"
+FRONTEND_URL="${FRONTEND_URL:-https://freefrompsoriasis.com}"
 BACKEND_URL="${BACKEND_URL:-https://psoriasis-backend.fly.dev}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
