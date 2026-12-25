@@ -120,7 +120,7 @@ export default function TipsPage() {
             </div>
 
             {/* Ebook previews */}
-            <div className="mb-6">
+            <div id="ebook-preview" className="mb-6 scroll-mt-24">
               <h3 className="font-bold text-xs text-muted uppercase tracking-widest mb-4 flex items-center gap-2">
                 <BookOpen size={14} />
                 {t('tips.preview.title')}
@@ -298,7 +298,7 @@ export default function TipsPage() {
                   {t('tips.pricing.desc')}
                 </p>
                 <Link
-                  to="/checkout"
+                  to="/checkout?edition=en"
                   className="button-base button-primary gap-2 shadow-lg shadow-green/20"
                 >
                   <BookOpen size={20} />

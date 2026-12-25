@@ -59,7 +59,8 @@ public class CheckoutService {
         String priceId = "bm".equals(product) ? priceBm : priceEn;
         String orderRef = "EN-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         String successUrl = frontendUrl + "/thank-you?session_id={CHECKOUT_SESSION_ID}";
-        String cancelUrl = frontendUrl + "/checkout";
+        String edition = "bm".equals(product) ? "bm" : "en";
+        String cancelUrl = frontendUrl + "/checkout?edition=" + edition + "&resume=1";
 
         Map<String, String> metadata = new java.util.HashMap<>(Map.of(
                 "fullName", fullName,

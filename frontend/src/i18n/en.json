@@ -39,10 +39,10 @@
   "landing": {
     "hero": {
       "badge": "Free From Psoriasis Since 2021",
-      "heading": "13-Year Psoriasis Healing Journey — And How I Finally Free",
-      "subheading": "Our body knows how to heal. I proved it myself — 90 days, 100% natural, and the results are real!",
+      "heading": "What 13 Years of Living With Psoriasis Taught Me",
+      "subheading": "An English e-book with my personal story, a daily trigger tracker, and prompts for reviewing your routine.",
       "ctaPrimary": "Get My E-Book",
-      "ctaSecondary": "Learn More",
+      "ctaSecondary": "Preview the E-Book",
       "tags": [
         "Instant digital download",
         "Education-first",
@@ -56,29 +56,29 @@
     },
     "learn": {
       "badge": "What's inside",
-      "heading": "Three phases to recovery",
+      "heading": "Three phases of my experience",
       "items": [
         {
           "title": "🔥 Starting",
-          "desc": "The part nobody warns you about. When things get worse before they get better. Your skin flares, your body fights back, and most people give up right here. I'll walk you through exactly what I experienced and how I stayed the course when it felt impossible."
+          "desc": "I share what flare-ups felt like and what I wish I had written down when I was looking for patterns."
         },
         {
           "title": "🌱 Progressing",
-          "desc": "Day by day, the changes start showing. I share the exact diet, daily routine, and lifestyle shifts that moved the needle — and what I cut out completely."
+          "desc": "I describe the changes I made to my daily routine and what I noticed over time."
         },
         {
           "title": "🧘 Thriving",
-          "desc": "No more depending on steroid cream to function. This phase is about locking in the results, protecting your skin long term, and building a life where psoriasis no longer controls you."
+          "desc": "I share how I kept notes on my symptoms and built routines I could stick with."
         }
       ]
     },
     "quote": {
-      "text": "Healing doesn't happen overnight. There will be days you want to surrender. But when you fix your gut, calm your mind, and commit to the right nourishment, your skin will follow. Change is possible. My reflection is the proof.",
+      "text": "There were days I felt like giving up. In this guide I share what I wish I had written down and what I learned along the way.",
       "author": "by Acachiaa"
     },
     "beforeAfter": {
-      "heading": "Real transformations",
-      "subtitle": "See the difference the right approach can make.",
+      "heading": "Photos from my experience",
+      "subtitle": "A personal record of how my skin changed over time.",
       "before": "Before",
       "after": "After",
       "dateBefore": "Jan 2024",
@@ -96,7 +96,7 @@
         "items": [
           "You have psoriasis or recurring skin flare-ups.",
           "You feel confused about triggers and routines.",
-          "You want a simple BM explanation before choosing products.",
+          "You want an English guide with practical ways to record your observations.",
           "You prefer education before direct selling."
         ]
       },
@@ -111,8 +111,8 @@
       }
     },
     "price": {
-      "heading": "Ready to start with the BM guide?",
-      "subtitle": "Get your copy and start understanding your flare-ups today.",
+      "heading": "Get the English e-book",
+      "subtitle": "Read my story and use the daily tracker to record what you notice about your flare-ups.",
       "amount": "RM XX",
       "cta": "Get My Guide Now"
     },
@@ -228,8 +228,8 @@
       "error": "Something went wrong. Please try again."
     },
     "softCta": {
-      "text": "Want the full BM guide with deeper product education?",
-      "button": "Get the BM Ebook"
+      "text": "Want to see what’s inside the English guide?",
+      "button": "Preview the English E-Book"
     },
     "success": {
       "heading": "Checklist is on its way!",
@@ -269,7 +269,7 @@
       "items": [
         {
           "q": "Is this a cure?",
-          "a": "Psoriasis is a complex condition with no single goly grail. But true, long-term management is absolutely possible. I don't provide medical diagnoses or prescriptions. Instead, this guide shares the exact holistic framework I used to achieve clear skin after years of struggling. Real recovery starts from within. Modern science shows a powerful link between gut health and skin inflammation—when we heal the gut microbiome and eliminate inflammatory triggers, we calm the immune system. This e-book is a lifestyle blueprint designed to help you repair your gut, shift your mindset, and give your body the exact tools it needs to naturally reverse flare-ups from the inside out"
+          "a": "This guide shares my personal experience living with psoriasis and includes a tracker for recording your observations. Speak with a healthcare professional about diagnosis or treatment."
         },
         {
           "q": "Should I stop my medication?",
@@ -281,7 +281,7 @@
         },
         {
           "q": "How do I get the ebook after purchase?",
-          "a": "After purchasing on Payhip, you will receive a download link via email."
+          "a": "After payment is confirmed, look for an email with your e-book PDF download link."
         }
       ]
     },
@@ -344,7 +344,7 @@
         "items": [
           {
             "q": "Is this a cure?",
-            "a": "Psoriasis is a complex condition with no single Holy Grail. But true, long-term management is absolutely possible. I don't provide medical diagnoses or prescriptions. Instead, this guide shares the exact holistic framework I used to achieve clear skin after years of struggling. Real recovery starts from within. Modern science shows a powerful link between gut health and skin inflammation—when we heal the gut microbiome and eliminate inflammatory triggers, we calm the immune system. This e-book is a lifestyle blueprint designed to help you repair your gut, shift your mindset, and give your body the exact tools it needs to naturally reverse flare-ups from the inside out"
+            "a": "This guide shares my personal experience living with psoriasis and includes a tracker for recording your observations. Speak with a healthcare professional about diagnosis or treatment."
           },
           {
             "q": "Should I stop my medication?",
@@ -378,7 +378,7 @@
         "items": [
           {
             "q": "How do I download my ebook?",
-            "a": "After purchasing on Payhip, you will receive a download link via email. For the free checklist, enter your email on the checklist page and we will send you the PDF link."
+            "a": "After payment is confirmed, look for an email with your e-book PDF download link."
           },
           {
             "q": "I did not receive the download email.",
@@ -469,7 +469,7 @@
       "p1": "This ebook was created from a real <strong>13-year journey</strong> of living with psoriasis, struggling through flare-ups, pain, frustration, and moments of almost giving up.",
       "p2": "It is not just a guide. It is a <strong>personal roadmap</strong> for people who feel tired, confused, and alone in their skin journey."
     },
-    "secretHacks": "Inside, you will learn my Secret Hacks & Daily Routine to reverse my condition.",
+    "secretHacks": "Inside, I share what I recorded during flare-ups, the routines I tried, and a daily tracker you can use.",
     "learn": {
       "title": "What you will learn",
       "items": [
@@ -492,7 +492,7 @@
       "enCover": {
         "brand": "FreeFromPsoriasis",
         "title": "The Psoriasis Flare-Up Support Guide",
-        "subtitle": "Secret hacks · Daily routine · Recovery"
+        "subtitle": "Personal story · Daily tracker · Routine review"
       },
       "spoiler": {
         "label": "Inside this guide:",
@@ -580,13 +580,13 @@
       "currency": "USD",
       "badge": "Limited time offer — save 60%",
       "desc": "This guide is for anyone who has looked in the mirror and felt hopeless, tired of hiding their skin, or unsure where to even begin.",
-      "cta": "Get My Guide Now"
+      "cta": "Get the English E-Book"
     },
-    "closing": "\"Get your healing support guide today.\"",
+    "closing": "Read my story and preview the daily tracker.",
     "gallery": {
       "title": "Ebook Gallery",
       "subtitle": "Explore all preview images of the Psoriasis Flare-Up Support Guide",
-      "cta": "Get My Guide Now",
+      "cta": "Get the English E-Book",
       "backToTips": "Back to Tips & Tricks"
     },
     "moreResources": "More free resources",

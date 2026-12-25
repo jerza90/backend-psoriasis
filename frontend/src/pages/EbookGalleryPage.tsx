@@ -28,7 +28,8 @@ const images: { src: string; alt: string }[] = [
 ];
 
 export default function EbookGalleryPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const checkoutUrl = i18n.resolvedLanguage === 'en' ? '/checkout?edition=en' : '/checkout?edition=bm';
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const openLightbox = (index: number) => setLightboxIndex(index);
@@ -94,7 +95,7 @@ export default function EbookGalleryPage() {
                   {t('tips.pricing.desc')}
                 </p>
                 <Link
-                  to="/checkout"
+                  to={checkoutUrl}
                   className="button-base button-primary gap-2 shadow-lg shadow-green/20"
                 >
                   <BookOpen size={20} />
