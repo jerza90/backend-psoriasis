@@ -93,7 +93,7 @@ curl -X POST 'https://psoriasis-backend.fly.dev/api/debug/purchase/mock' \
     "productName": "E-BOOK BEBAS PSORIASIS V2 + PERCUMA RESIPE PANTANG",
     "amount": 35.90,
     "currency": "RM",
-    "paymentMethod": "ToyyibPay",
+    "paymentMethod": "CHIP",
     "referralCode": "AISHAAFF"
   }'
 ```

@@ -10,7 +10,7 @@ Use `fix/local-dev-cors` only for local development. Keep it out of production d
 2. Pull the latest remote branch.
 3. Make sure the production env file has real values:
    - Keep production secrets in the untracked repo-root `.env` file.
-   - Fly backend: Stripe live keys, ToyyibPay live keys, Supabase `DATABASE_URL`, frontend URL.
+   - Fly backend: Stripe live keys, CHIP live keys, Supabase `DATABASE_URL`, frontend URL.
    - Netlify frontend: `VITE_API_URL` only if you want to override the default Fly URL.
 4. Build locally if you want a fast fail:
    - `mvn -q -DskipTests compile`
@@ -56,6 +56,6 @@ The scripts read untracked secrets from the repo-root `.env` file.
 ## 3. How to read failures
 
 - `Invalid API Key provided` means Stripe keys are wrong for that environment.
-- `KEY-DID-NOT-EXIST-OR-USER-IS-NOT-ACTIVE` means ToyyibPay keys are wrong or inactive.
+- CHIP `401` / `Invalid signature` means `CHIP_SECRET_KEY`, `CHIP_BRAND_ID`, or `CHIP_PUBLIC_KEY` is wrong for that environment.
 - `Invalid CORS request` means the backend allowed-origins list does not include the deployed frontend URL.
 - `Affiliate profile not found` means the user exists in `users`, but the `affiliates` row is missing.

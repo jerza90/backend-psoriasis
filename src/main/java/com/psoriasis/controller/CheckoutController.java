@@ -4,9 +4,11 @@ import com.psoriasis.dto.CheckoutRequest;
 import com.psoriasis.dto.response.CheckoutUrlResponseDTO;
 import com.psoriasis.dto.response.DownloadUrlResponseDTO;
 import com.psoriasis.dto.response.PaymentStatusResponseDTO;
+import com.psoriasis.payment.PaymentCheckoutRequest;
+import com.psoriasis.payment.PaymentGateway;
+import com.psoriasis.payment.PaymentGatewayRouter;
 import com.psoriasis.service.CheckoutService;
-import com.psoriasis.service.EbookDeliveryService;
-import com.psoriasis.service.ToyyibPayService;
+import com.psoriasis.service.PricingService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -17,35 +19,27 @@ import org.springframework.web.server.ResponseStatusException;
 public class CheckoutController {
 
     private final CheckoutService checkoutService;
-    private final ToyyibPayService toyyibPayService;
-    private final EbookDeliveryService deliveryService;
+    private final PaymentGatewayRouter gatewayRouter;
+    private final PricingService pricingService;
 
-    public CheckoutController(CheckoutService checkoutService, ToyyibPayService toyyibPayService, EbookDeliveryService deliveryService) {
+    public CheckoutController(CheckoutService checkoutService, PaymentGatewayRouter gatewayRouter, PricingService pricingService) {
         this.checkoutService = checkoutService;
-        this.toyyibPayService = toyyibPayService;
-        this.deliveryService = deliveryService;
+        this.gatewayRouter = gatewayRouter;
+        this.pricingService = pricingService;
     }
 
     @PostMapping("/create-session")
     public CheckoutUrlResponseDTO createSession(@Valid @RequestBody CheckoutRequest request) {
         try {
-            if ("bm".equals(request.getProduct())) {
-                String url = toyyibPayService.createBill(
-                        request.getFullName(),
-                        request.getEmail(),
-                        request.getPhone(),
-                        request.getReferralCode(),
-                        request.getDiscountCode()
-                );
-                return new CheckoutUrlResponseDTO(url);
-            }
-            String url = checkoutService.createCheckoutSession(
+            PaymentGateway gateway = gatewayRouter.forProduct(request.getProduct());
+            String url = gateway.createCheckout(new PaymentCheckoutRequest(
                     request.getFullName(),
                     request.getEmail(),
                     request.getPhone(),
                     request.getProduct(),
-                    request.getReferralCode()
-            );
+                    request.getReferralCode(),
+                    request.getDiscountCode()
+            ));
             return new CheckoutUrlResponseDTO(url);
         } catch (Exception e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
@@ -54,7 +48,7 @@ public class CheckoutController {
 
     @GetMapping("/discount")
     public com.psoriasis.dto.response.DiscountValidationResponseDTO validateDiscount(@RequestParam String code) {
-        return toyyibPayService.validateDiscountCode(code);
+        return pricingService.validateDiscountCode(code);
     }
 
     @GetMapping("/session/{sessionId}")

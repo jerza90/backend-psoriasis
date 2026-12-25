@@ -40,20 +40,20 @@ If a branch accidentally includes local-dev commits (CORS fix, AGENTS.md, etc.):
 - Connection: `postgresql://postgres:[PASSWORD]@db.ioerfxoqvulbopterdsn.supabase.co:5432/postgres`
 - Set env: `DATABASE_URL`, `DB_USERNAME=postgres`, `DB_PASSWORD`
 
-## ToyyibPay (BM local payments)
+## CHIP Collect (BM local payments)
 
-- BM (RM 39 base + SST 8% + RM 1 processing fee = RM 43.12) → ToyyibPay (FPX / online banking)
+- BM (RM 39 base + SST 8% + RM 1 processing fee = RM 43.12) → CHIP Collect (FPX / DuitNow / card)
 - EN ($27 USD) → Stripe (credit card)
-- Sandbox: `https://dev.toyyibpay.com` (set in `toyyipay.base-url`)
-- Production: `https://toyyibpay.com`
-- Update credentials in `application.properties`:
-  - `toyyipay.user-secret-key`
-  - `toyyipay.category-code`
-- BM bill amount is `4312` (RM 43.12 in sen): RM 39.00 base + SST 8% (RM 3.12) + RM 1.00 processing fee
-- Sandbox credentials for reference:
-  - `toyyipay.user-secret-key=5954lso7-ocz1-tjgg-t99r-kelorq4k07kd`
-  - `toyyipay.category-code=c8xg913m`
-- Callback URL (`toyyipay.callback-url`): for production, change to `https://yourdomain.com/api/payment/toyyipay-callback`
+- Payment gateways are modular (`com.psoriasis.payment`): switch per product via `BM_PAYMENT_GATEWAY` (default `chip`) and `EN_PAYMENT_GATEWAY` (default `stripe`)
+- API base: `https://gate.chip-in.asia/api/v1` (`chip.base-url`)
+- Credentials/env:
+  - `CHIP_SECRET_KEY` (`test_...` in test mode, `live_...` in production)
+  - `CHIP_BRAND_ID` (from CHIP Portal → Developers → Brands)
+  - `CHIP_CALLBACK_URL` (`https://yourdomain.com/api/payment/chip-callback`, HTTPS with no explicit port)
+  - `CHIP_PUBLIC_KEY` (optional; fetched from `GET /public_key/` and cached when blank)
+- BM amount is `4312` (RM 43.12 in cents): RM 39.00 base + SST 8% (RM 3.12) + RM 1.00 processing fee
+- CHIP test card: `4444 3333 2222 1111` (non-3DS) / `5555 5555 5555 4444` (3DS), CVC `123`, any future expiry
+- Callback verification: RSA-SHA256 `X-Signature` over the raw request body
 
 ## Production Checklist
 
@@ -106,8 +106,8 @@ fly deploy --env STRIPE_SECRET_KEY=... --env DATABASE_URL=...
 
 ## Order Tracking
 
-Both gateways store orders in the `payment_orders` table via `PaymentOrder` model:
-- **ToyyibPay**: Stores bill on creation, fetches full transaction details (ref no, channel, amount, charge, net, payer info, payment date) via `getBillTransactions` API on callback/status check
+Gateways store orders in the `payment_orders` table via `PaymentOrder` model:
+- **CHIP**: Stores purchase on creation, fetches full transaction details (ref no, payment channel, amount, fee, net, payment date) via `GET /purchases/{id}/` on callback/status check
 - **Stripe**: Stores session on creation, webhook (`/api/webhooks/stripe`) captures payment intent, balance transaction (fee, net), refund date, and decline reason on `charge.refunded` / `payment_intent.payment_failed` events
 
 Stripe webhook secret is still placeholder — set up real webhook endpoint in Stripe Dashboard pointing to `https://yourdomain.com/api/webhooks/stripe`.

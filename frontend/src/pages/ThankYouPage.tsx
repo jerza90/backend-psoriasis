@@ -15,10 +15,9 @@ export default function ThankYouPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const sessionId = getLastQueryParam(searchParams, 'session_id');
-  const billCode = getLastQueryParam(searchParams, 'billcode');
-  const statusId = getLastQueryParam(searchParams, 'status_id');
+  const chipRef = getLastQueryParam(searchParams, 'ref');
   const [verified, setVerified] = useState(false);
-  const [checking, setChecking] = useState(!!sessionId || !!billCode);
+  const [checking, setChecking] = useState(!!sessionId || !!chipRef);
   const [requesting, setRequesting] = useState(false);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -41,21 +40,18 @@ export default function ThankYouPage() {
   }, [sessionId]);
 
   useEffect(() => {
-    if (!billCode || billCode.includes('{') || billCode.includes('}')) {
+    if (!chipRef) {
       setChecking(false);
-      return;
-    }
-    if (statusId === '3') {
-      navigate(`/payment-failed?${searchParams.toString()}`, { replace: true });
       return;
     }
 
     let attempts = 0;
     const maxAttempts = 10;
+    const statusUrl = `${API}/api/payment/chip-status?ref=${encodeURIComponent(chipRef)}`;
 
     const poll = async () => {
       try {
-        const res = await fetch(`${API}/api/payment/toyyipay-status?billCode=${billCode}`);
+        const res = await fetch(statusUrl);
         const data = await res.json();
         if (data.paymentStatus === 'paid') {
           setVerified(true);
@@ -88,7 +84,7 @@ export default function ThankYouPage() {
     return () => {
       clearInterval(pollRef.current ?? undefined);
     };
-  }, [billCode, statusId]);
+  }, [chipRef]);
 
   const handleDownload = async () => {
     if (requesting) return;
@@ -99,8 +95,8 @@ export default function ThankYouPage() {
         const res = await fetch(`${API}/api/checkout/session/${sessionId}/request-download`, { method: 'POST' });
         const data = await readJsonSafe(res);
         url = data.downloadUrl;
-      } else if (billCode) {
-        const res = await fetch(`${API}/api/payment/toyyipay-download?billCode=${billCode}`, { method: 'POST' });
+      } else if (chipRef) {
+        const res = await fetch(`${API}/api/payment/chip-download?ref=${encodeURIComponent(chipRef)}`, { method: 'POST' });
         const data = await readJsonSafe(res);
         url = `${API}/api/ebook/download/${data.downloadUrl}`;
       }

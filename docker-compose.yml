@@ -35,10 +35,13 @@ services:
       JWT_SECRET: ${JWT_SECRET:-YOUR_JWT_SECRET}
       MAIL_USERNAME: ${MAIL_USERNAME:-your-email@gmail.com}
       MAIL_PASSWORD: ${MAIL_PASSWORD:-your-app-password}
-      TOYYIPAY_USER_SECRET_KEY: ${TOYYIPAY_USER_SECRET_KEY:-YOUR_TOYYIBPAY_USER_SECRET_KEY}
-      TOYYIPAY_CATEGORY_CODE: ${TOYYIPAY_CATEGORY_CODE:-YOUR_TOYYIBPAY_CATEGORY_CODE}
-      TOYYIPAY_BASE_URL: ${TOYYIPAY_BASE_URL:-https://dev.toyyibpay.com}
-      TOYYIPAY_CALLBACK_URL: ${TOYYIPAY_CALLBACK_URL:-http://localhost:8080/api/payment/toyyipay-callback}
+      BM_PAYMENT_GATEWAY: ${BM_PAYMENT_GATEWAY:-chip}
+      EN_PAYMENT_GATEWAY: ${EN_PAYMENT_GATEWAY:-stripe}
+      CHIP_SECRET_KEY: ${CHIP_SECRET_KEY:-test_YOUR_CHIP_SECRET_KEY}
+      CHIP_BRAND_ID: ${CHIP_BRAND_ID:-YOUR_CHIP_BRAND_ID}
+      CHIP_BASE_URL: ${CHIP_BASE_URL:-https://gate.chip-in.asia/api/v1}
+      CHIP_CALLBACK_URL: ${CHIP_CALLBACK_URL:-http://localhost:8080/api/payment/chip-callback}
+      CHIP_PUBLIC_KEY: ${CHIP_PUBLIC_KEY:-}
       EBOOK_DOWNLOAD_BASE_URL: ${EBOOK_DOWNLOAD_BASE_URL:-http://localhost:8080/api/download}
     depends_on:
       postgres:

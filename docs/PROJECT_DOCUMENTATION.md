@@ -43,7 +43,7 @@ Users land via content (TikTok, Instagram), opt into a free checklist, purchase 
 | Path | Page | Description |
 |------|------|-------------|
 | `/` | LandingPage | Main hero with e-book promotion |
-| `/checkout` | CheckoutPage | Dual-product checkout (BM ToyyibPay / EN Stripe) |
+| `/checkout` | CheckoutPage | Dual-product checkout (BM CHIP / EN Stripe) |
 | `/thank-you` | ThankYouPage | Post-purchase download page |
 | `/tips` | TipsPage | Tips & education articles |
 | `/tips/ebook` | EbookGalleryPage | E-book gallery/detail |
@@ -96,7 +96,7 @@ The backend uses `FRONTEND_URL` and `FRONTEND_ALLOWED_ORIGINS` to generate check
 
 | Method | Path | Body / Param | Response | Description |
 |--------|------|-------------|----------|-------------|
-| `POST` | `/api/checkout/create-session` | `CheckoutRequest` (fullName, email, product, referralCode?) | `CheckoutUrlResponseDTO` (url) | Create payment session — ToyyibPay for "bm", Stripe for "en" |
+| `POST` | `/api/checkout/create-session` | `CheckoutRequest` (fullName, email, product, referralCode?) | `CheckoutUrlResponseDTO` (url) | Create payment session — CHIP for "bm", Stripe for "en" |
 | `GET` | `/api/checkout/session/{sessionId}` | Path: sessionId | `PaymentStatusResponseDTO` (paymentStatus, downloadReady) | Check session payment status |
 | `POST` | `/api/checkout/session/{sessionId}/request-download` | Path: sessionId | `DownloadUrlResponseDTO` (downloadUrl) | Get temporary download link |
 
@@ -104,9 +104,10 @@ The backend uses `FRONTEND_URL` and `FRONTEND_ALLOWED_ORIGINS` to generate check
 
 | Method | Path | Param | Response | Description |
 |--------|------|-------|----------|-------------|
-| `POST` | `/api/payment/toyyipay-callback` | `@RequestParam` billcode | `200 OK` | ToyyibPay payment callback |
-| `GET` | `/api/payment/toyyipay-status` | `@RequestParam` billCode | `PaymentStatusResponseDTO` | Check ToyyibPay status |
-| `POST` | `/api/payment/toyyipay-download` | `@RequestParam` billCode | `DownloadUrlResponseDTO` | Download after ToyyibPay payment |
+| `POST` | `/api/payment/chip-callback` | `X-Signature` header + raw JSON body | `200 OK` | CHIP payment callback (signature verified) |
+| `GET` | `/api/payment/chip-status` | `@RequestParam` ref (orderRef) | `PaymentStatusResponseDTO` | Check CHIP status |
+| `POST` | `/api/payment/chip-download` | `@RequestParam` ref (orderRef) | `DownloadUrlResponseDTO` | Download after CHIP payment |
+| `POST` | `/api/payment/reconcile` | `X-Debug-Token` | `PaymentReconcileResponseDTO` | Manually reconcile all gateways |
 
 ### 4.5 Webhooks (`/api/webhooks`)
 
@@ -183,7 +184,7 @@ Error codes: 410 (expired), 403 (limit reached), 404 (invalid token), 500 (error
 |-----------|-------------|
 | `V1__initial_schema.sql` | Base product/pages tables |
 | `V2__add_users.sql` | Users table |
-| `V3__add_toyyipay_orders.sql` | ToyyibPay order columns |
+| `V3__add_toyyipay_orders.sql` | Legacy order columns (historical migration) |
 | `V4__add_payment_orders.sql` | Payment orders table |
 | `V5__add_payment_order_fields.sql` | Extended payment fields |
 | `V6__add_download_fields.sql` | Download token columns |
@@ -219,7 +220,7 @@ Error codes: 410 (expired), 403 (limit reached), 404 (invalid token), 500 (error
 - `customer_name`, `customer_email`, `customer_phone`
 - `product_name`, `amount` DECIMAL(10,2), `currency`
 - `payment_status`, `status`
-- `bill_code` (ToyyibPay), `stripe_session_id`, `stripe_payment_intent_id`
+- `bill_code` (CHIP purchase id), `stripe_session_id`, `stripe_payment_intent_id`
 - `ref_no`, `payment_channel`, `transaction_charge`, `nett_received`, `decline_reason`
 - `payment_date`, `refunded_date`, `created_date`
 - `download_token`, `download_count`, `max_downloads`, `token_expires_at`
@@ -267,14 +268,14 @@ Error codes: 410 (expired), 403 (limit reached), 404 (invalid token), 500 (error
 
 ### E-Book Checkout
 
-**BM (RM 39.00 base + SST 8% RM 3.12 + RM 1.00 processing fee = RM 43.12 total)** → ToyyibPay (FPX / online banking)
+**BM (RM 39.00 base + SST 8% RM 3.12 + RM 1.00 processing fee = RM 43.12 total)** → CHIP Collect (FPX / DuitNow / online banking)
 **EN ($27.00 USD)** → Stripe (credit card)
 
-### ToyyibPay Flow
-1. POST `/api/checkout/create-session` with `product: "bm"` → returns ToyyibPay bill URL
-2. User pays on ToyyibPay
-3. Callback → `POST /api/payment/toyyibpay-callback` with billcode → marks paid
-4. User clicks download → `POST /api/payment/toyyibpay-download`
+### CHIP Flow
+1. POST `/api/checkout/create-session` with `product: "bm"` → returns CHIP `checkout_url`
+2. User pays on CHIP
+3. Callback → `POST /api/payment/chip-callback` (X-Signature verified) → marks paid
+4. User clicks download → `POST /api/payment/chip-download?ref=<orderRef>`
 
 ### Stripe Flow
 1. POST `/api/checkout/create-session` with `product: "en"` → returns Stripe Checkout URL
@@ -327,7 +328,7 @@ cd frontend && npm run dev
 - Username: `aishaaffiliate` or email: `aishaaffiliate@example.com`
 - Password: `AishaAffiliate123!`
 - Role: affiliate
-- Test cards: Stripe `4242 4242 4242 4242`, ToyyibPay sandbox
+- Test cards: Stripe `4242 4242 4242 4242`, CHIP test `4444 3333 2222 1111` (non-3DS) / `5555 5555 5555 4444` (3DS), CVC `123`
 
 ---
 
@@ -347,10 +348,13 @@ cd frontend && npm run dev
 | `JWT_SECRET` | — | JWT signing key |
 | `MAIL_USERNAME` | — | SMTP username |
 | `MAIL_PASSWORD` | — | SMTP password |
-| `TOYYIPAY_USER_SECRET_KEY` | — | ToyyibPay API key |
-| `TOYYIPAY_CATEGORY_CODE` | — | ToyyibPay category |
-| `TOYYIPAY_BASE_URL` | `https://dev.toyyibpay.com` | ToyyibPay API base |
-| `TOYYIPAY_CALLBACK_URL` | `http://localhost:8080/api/payment/toyyipay-callback` | Callback URL |
+| `BM_PAYMENT_GATEWAY` | `chip` | Gateway for BM product (`chip` or `stripe`) |
+| `EN_PAYMENT_GATEWAY` | `stripe` | Gateway for EN product |
+| `CHIP_SECRET_KEY` | `test_...` | CHIP API key (`test_` / `live_`) |
+| `CHIP_BRAND_ID` | — | CHIP Brand ID |
+| `CHIP_BASE_URL` | `https://gate.chip-in.asia/api/v1` | CHIP API base |
+| `CHIP_CALLBACK_URL` | `http://localhost:8080/api/payment/chip-callback` | CHIP callback URL |
+| `CHIP_PUBLIC_KEY` | — | Optional CHIP callback verification public key (auto-fetched if blank) |
 | `EBOOK_DOWNLOAD_BASE_URL` | `http://localhost:8080/api/ebook/download` | Base for download links |
 | `DEBUG_EMAIL_TOKEN` | — | Token for debug endpoints |
 | `TELEGRAM_SUPPORT_URL` | — | Telegram group invite link |
