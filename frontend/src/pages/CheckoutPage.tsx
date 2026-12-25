@@ -32,9 +32,10 @@ const PRODUCTS: Record<ProductType, { price: string; original: string | null; to
 
 export default function CheckoutPage() {
   const { t } = useTranslation();
-  const [searchParams] = useSearchParams();
-  const draft = readCheckoutDraft();
-  const [product, setProduct] = useState<ProductType>(draft?.product ?? 'bm');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [draft] = useState(readCheckoutDraft);
+  const edition = searchParams.get('edition');
+  const product: ProductType = edition === 'en' || edition === 'bm' ? edition : draft?.product ?? 'bm';
   const [email, setEmail] = useState(draft?.email ?? '');
   const [phone, setPhone] = useState(draft?.phone ?? '');
   const [name, setName] = useState(draft?.name ?? '');
@@ -45,7 +46,13 @@ export default function CheckoutPage() {
   const [appliedDiscount, setAppliedDiscount] = useState<{ amount: number; original: number } | null>(null);
   const resumeNotice = Boolean(searchParams.get('resume')) || Boolean(draft);
 
-  const referralCode = searchParams.get('ref') || undefined;
+  const referralCode = searchParams.get('ref') || (searchParams.has('resume') ? draft?.referralCode : undefined);
+
+  const selectProduct = (edition: ProductType) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('edition', edition);
+    setSearchParams(params, { replace: true });
+  };
 
   useEffect(() => {
     if (!name.trim() && !email.trim() && !phone.trim() && !referralCode && !discountCode.trim()) {
@@ -160,7 +167,7 @@ export default function CheckoutPage() {
             {/* Product selector */}
             <div className="grid grid-cols-2 gap-3 mb-6">
               <button
-                onClick={() => setProduct('bm')}
+                onClick={() => selectProduct('bm')}
                 className={`relative rounded-xl p-4 text-left transition-all border-2 ${
                   product === 'bm'
                     ? 'border-green bg-green/5 shadow-[0_0_0_1px_rgba(42,157,143,0.15)]'
@@ -190,7 +197,7 @@ export default function CheckoutPage() {
               </button>
 
               <button
-                onClick={() => setProduct('en')}
+                onClick={() => selectProduct('en')}
                 className={`relative rounded-xl p-4 text-left transition-all border-2 ${
                   product === 'en'
                     ? 'border-green bg-green/5 shadow-[0_0_0_1px_rgba(42,157,143,0.15)]'

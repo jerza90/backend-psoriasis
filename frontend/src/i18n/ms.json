@@ -281,7 +281,7 @@
         },
         {
           "q": "Bagaimana saya dapatkan e-book selepas pembelian?",
-          "a": "Selepas membeli di Payhip, anda akan menerima pautan muat turun melalui e-mel."
+          "a": "Selepas pembayaran disahkan, pautan muat turun PDF e-buku akan dihantar melalui e-mel."
         }
       ]
     },
@@ -378,7 +378,7 @@
         "items": [
           {
             "q": "Bagaimana saya muat turun e-book saya?",
-            "a": "Selepas membeli di Payhip, anda akan menerima pautan muat turun melalui e-mel. Untuk senarai semak percuma, masukkan e-mel anda di halaman senarai semak dan kami akan hantar pautan PDF."
+            "a": "Selepas pembayaran disahkan, pautan muat turun PDF e-buku akan dihantar melalui e-mel."
           },
           {
             "q": "Saya tidak terima e-mel muat turun.",
@@ -580,13 +580,13 @@
       "currency": "USD",
       "badge": "Tawaran terhad — jimat 60%",
       "desc": "Panduan ini untuk sesiapa yang pernah melihat cermin dan berasa putus asa, letih menyembunyikan kulit mereka, atau tidak pasti di mana hendak memulakan.",
-      "cta": "Dapatkan Segera"
+      "cta": "Dapatkan E-Buku Bahasa Inggeris"
     },
     "closing": "\"Dapatkan panduan sokongan penyembuhan anda hari ini.\"",
     "gallery": {
       "title": "Galeri E-book",
       "subtitle": "Terokai semua gambar pratonton Panduan Sokongan Keradangan Psoriasis",
-      "cta": "Dapatkan Segera",
+      "cta": "Dapatkan E-Buku BM",
       "backToTips": "Kembali ke Tip & Trik"
     },
     "moreResources": "Sumber percuma lain",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Menu, X, LogIn, User, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/i18n';
@@ -9,6 +9,7 @@ export default function Topbar() {
   const [open, setOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { user, logout } = useAuth();
 
   const navLinks = [
@@ -22,7 +23,13 @@ export default function Topbar() {
   const dashboardHref = user?.role === 'admin' ? '/admin/testimonials' : user?.role === 'affiliate' ? '/affiliate/dashboard' : null;
 
   const toggleLanguage = () => {
-    i18n.changeLanguage(i18n.language === 'ms' ? 'en' : 'ms');
+    const language = i18n.resolvedLanguage === 'ms' ? 'en' : 'ms';
+    if (searchParams.has('lang')) {
+      const params = new URLSearchParams(searchParams);
+      params.set('lang', language);
+      setSearchParams(params, { replace: true });
+    }
+    void i18n.changeLanguage(language);
   };
 
   return (

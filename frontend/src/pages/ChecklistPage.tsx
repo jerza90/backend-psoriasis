@@ -7,7 +7,8 @@ import { registerUser } from '../api/client';
 import { useTranslation, Trans } from 'react-i18next';
 
 export default function ChecklistPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const guideUrl = i18n.resolvedLanguage === 'en' ? '/tips#ebook-preview' : '/#buy';
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -137,7 +138,7 @@ export default function ChecklistPage() {
                 <p className="text-muted text-sm mb-4">
                   {t('checklist.softCta.text')}
                 </p>
-                <a href="/#buy" className="button-base button-primary gap-2 text-sm shadow-lg shadow-green/20">
+                <a href={guideUrl} className="button-base button-primary gap-2 text-sm shadow-lg shadow-green/20">
                   {t('checklist.softCta.button')}
                   <ArrowRight size={16} />
                 </a>

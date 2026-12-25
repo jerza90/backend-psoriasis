@@ -8,7 +8,9 @@ import ScrollReveal from '../components/ScrollReveal';
 import { Link } from 'react-router-dom';
 
 export default function LandingPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isEnglish = i18n.resolvedLanguage === 'en';
+  const checkoutUrl = isEnglish ? '/checkout?edition=en' : '/checkout?edition=bm';
 
   const gridItems = [
     { title: t('landing.learn.items.0.title'), desc: t('landing.learn.items.0.desc') },
@@ -82,11 +84,11 @@ export default function LandingPage() {
                 />
               </div>
               <div className="flex gap-3 mt-4">
-                <Link to="/checkout" className="button-base button-primary gap-2 shadow-lg shadow-green/20">
+                <Link to={checkoutUrl} className="button-base button-primary gap-2 shadow-lg shadow-green/20">
                   {t('landing.hero.ctaPrimary')}
                   <ArrowRight size={18} />
                 </Link>
-                <Link to="/tips/ebook" className="button-base button-secondary gap-2">
+                <Link to={isEnglish ? "/tips" : "/tips/ebook"} className="button-base button-secondary gap-2">
                   {t('landing.hero.ctaSecondary')}
                   <ArrowRight size={18} />
                 </Link>
@@ -253,7 +255,7 @@ export default function LandingPage() {
           </ScrollReveal>
 
           <ScrollReveal className="text-center mt-5" delay={100}>
-            <Link to="/checkout" className="button-base button-primary gap-2 shadow-lg shadow-green/20 text-base px-8 py-3">
+            <Link to={checkoutUrl} className="button-base button-primary gap-2 shadow-lg shadow-green/20 text-base px-8 py-3">
               <BookOpen size={18} />
               {t('landing.ebookTeaser.cta')}
               <ArrowRight size={18} />
@@ -353,7 +355,7 @@ export default function LandingPage() {
                     {t('landing.price.subtitle')}
                   </p>
                   <Link
-                    to="/checkout"
+                    to={checkoutUrl}
                     className="button-base button-primary gap-2 shadow-lg shadow-green/20 self-start"
                   >
                     <BookOpen size={16} />
