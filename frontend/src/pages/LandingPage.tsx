@@ -8,7 +8,7 @@ import ScrollReveal from '../components/ScrollReveal';
 import { Link } from 'react-router-dom';
 
 export default function LandingPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const gridItems = [
     { title: t('landing.learn.items.0.title'), desc: t('landing.learn.items.0.desc') },
@@ -86,7 +86,7 @@ export default function LandingPage() {
                   {t('landing.hero.ctaPrimary')}
                   <ArrowRight size={18} />
                 </Link>
-                <Link to="/tips/ebook" className="button-base button-secondary gap-2">
+                <Link to={i18n.resolvedLanguage === 'ms' ? "/tips" : "/tips/ebook"} className="button-base button-secondary gap-2">
                   {t('landing.hero.ctaSecondary')}
                   <ArrowRight size={18} />
                 </Link>

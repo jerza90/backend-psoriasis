@@ -13,8 +13,10 @@ i18n
       ms: { translation: ms },
     },
     fallbackLng: 'ms',
+    supportedLngs: ['en', 'ms'],
     detection: {
-      order: ['localStorage'],
+      order: ['querystring', 'localStorage'],
+      lookupQuerystring: 'lang',
       caches: ['localStorage'],
     },
     interpolation: {
