@@ -34,7 +34,10 @@ export default function CheckoutPage() {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const draft = readCheckoutDraft();
-  const [product, setProduct] = useState<ProductType>(draft?.product ?? 'bm');
+  const edition = searchParams.get('edition');
+  const [product, setProduct] = useState<ProductType>(
+    edition === 'bm' ? edition : draft?.product ?? 'bm',
+  );
   const [email, setEmail] = useState(draft?.email ?? '');
   const [phone, setPhone] = useState(draft?.phone ?? '');
   const [name, setName] = useState(draft?.name ?? '');
