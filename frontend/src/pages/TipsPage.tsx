@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Topbar from '../components/Topbar';
 import Footer from '../components/Footer';
 import Eyebrow from '../components/Eyebrow';
+import { bmEbookPrice } from '../utils/bmEbookPrice';
 
 export default function TipsPage() {
   const { t, i18n } = useTranslation();
@@ -408,6 +409,10 @@ function MalayEbookPreview() {
       <p className="max-w-[54ch] text-base leading-relaxed text-muted mb-7">
         Baca dua halaman daripada edisi Bahasa Malaysia. Kenali Kak Acha dan semak topik yang dikongsikan dalam e-buku.
       </p>
+      <Link to="/checkout?edition=bm" className="button-base button-primary gap-2 mb-6">
+        Dapatkan E-Buku BM · {bmEbookPrice.total}
+        <ArrowRight size={18} aria-hidden="true" />
+      </Link>
       <div className="grid gap-5 sm:grid-cols-2">
         {malaySamplePages.map(({ src, title, description, width, height }) => (
           <figure key={src} className="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -440,13 +445,13 @@ function MalayEbookPreview() {
       <div className="glass-card mt-6 rounded-2xl p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-bold text-ink">E-Buku Bahasa Malaysia</h2>
-          <p className="text-sm text-muted">Format PDF. Jumlah bayaran dipaparkan di checkout.</p>
+          <p className="text-sm text-muted">Format PDF melalui e-mel selepas bayaran.</p>
         </div>
         <Link
           to="/checkout?edition=bm"
           className="button-base button-primary justify-center gap-2 shrink-0"
         >
-          Dapatkan E-Buku BM
+          Dapatkan E-Buku BM · {bmEbookPrice.total}
           <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>

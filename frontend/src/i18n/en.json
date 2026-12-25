@@ -281,7 +281,7 @@
         },
         {
           "q": "How do I get the ebook after purchase?",
-          "a": "After purchasing on Payhip, you will receive a download link via email."
+          "a": "After payment is confirmed, your PDF download link is sent to the email address you entered at checkout."
         }
       ]
     },
@@ -299,6 +299,9 @@
     "namePlaceholder": "Your name",
     "email": "Email address",
     "phone": "Phone number",
+    "changeEdition": "Change edition",
+    "phoneHint": "A phone number is required to process the order.",
+    "pdfEdition": "Digital e-book (PDF)",
     "phonePlaceholder": "012-345 6789",
     "digitalNotice": "Digital product — instant delivery",
     "digitalDesc": "No shipping needed. You'll get the PDF via email after purchase.",
@@ -378,7 +381,7 @@
         "items": [
           {
             "q": "How do I download my ebook?",
-            "a": "After purchasing on Payhip, you will receive a download link via email. For the free checklist, enter your email on the checklist page and we will send you the PDF link."
+            "a": "After payment is confirmed, your PDF download link is sent to the email address you entered at checkout."
           },
           {
             "q": "I did not receive the download email.",

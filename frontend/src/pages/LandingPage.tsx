@@ -6,9 +6,13 @@ import TestimonialCarousel from '../components/TestimonialCarousel';
 import Eyebrow from '../components/Eyebrow';
 import ScrollReveal from '../components/ScrollReveal';
 import { Link } from 'react-router-dom';
+import { bmEbookPrice } from '../utils/bmEbookPrice';
 
 export default function LandingPage() {
   const { t, i18n } = useTranslation();
+  const isMalay = i18n.resolvedLanguage === 'ms';
+  const checkoutUrl = isMalay ? '/checkout?edition=bm' : '/checkout';
+  const previewUrl = isMalay ? '/tips#ebook-preview' : '/tips/ebook';
 
   const gridItems = [
     { title: t('landing.learn.items.0.title'), desc: t('landing.learn.items.0.desc') },
@@ -59,7 +63,17 @@ export default function LandingPage() {
               <p className="text-muted text-lg leading-relaxed max-w-[600px]">
                 {t('landing.hero.subheading')}
               </p>
-              <div className="flex flex-wrap gap-2 mt-8">
+              <div className="flex flex-wrap gap-3 mt-6">
+                <Link to={checkoutUrl} className="button-base button-primary gap-2 shadow-lg shadow-green/20">
+                  {t('landing.hero.ctaPrimary')}{isMalay && ` · ${bmEbookPrice.total}`}
+                  <ArrowRight size={18} />
+                </Link>
+                <Link to={previewUrl} className="button-base button-secondary gap-2">
+                  {t('landing.hero.ctaSecondary')}
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
+              <div className="flex flex-wrap gap-2 mt-5">
                 {heroTags.map((tag) => (
                   <span
                     key={tag}
@@ -80,16 +94,6 @@ export default function LandingPage() {
                   alt="BebasPsoriasis - Panduan Sokongan Psoriasis"
                   className="relative w-full rounded-xl border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.4)] transition-transform duration-500 group-hover:-translate-y-1"
                 />
-              </div>
-              <div className="flex gap-3 mt-4">
-                <Link to="/checkout" className="button-base button-primary gap-2 shadow-lg shadow-green/20">
-                  {t('landing.hero.ctaPrimary')}
-                  <ArrowRight size={18} />
-                </Link>
-                <Link to={i18n.resolvedLanguage === 'ms' ? "/tips" : "/tips/ebook"} className="button-base button-secondary gap-2">
-                  {t('landing.hero.ctaSecondary')}
-                  <ArrowRight size={18} />
-                </Link>
               </div>
             </div>
           </div>
@@ -216,8 +220,8 @@ export default function LandingPage() {
               {/* Left page - Ebook cover */}
               <div className="relative bg-gradient-to-br from-amber-50 to-amber-100/80 flex items-center justify-center p-0 min-h-[260px] overflow-hidden">
                 <img
-                  src="/e-book-landing-pages/e-book-reader-success-story-6.png"
-                  alt="BebasPsoriasis Ebook"
+                  src={isMalay ? '/e-book-landing-pages/default-ebook-page.jpg' : '/e-book-landing-pages/e-book-reader-success-story-6.png'}
+                  alt={isMalay ? 'Kulit e-buku Bebas Psoriasis & Ekzema' : 'BebasPsoriasis Ebook'}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-amber-950/20 to-transparent" />
@@ -227,24 +231,24 @@ export default function LandingPage() {
               {/* Right page - Table of contents */}
               <div className="relative bg-gradient-to-br from-amber-50 to-amber-100/90 p-6 md:p-7 flex flex-col justify-center">
                 <span className="text-[10px] uppercase tracking-[0.2em] text-amber-800/30 font-semibold mb-4">
-                  Contents
+                  {isMalay ? 'Senarai kandungan' : 'Contents'}
                 </span>
                 <div className="space-y-3">
                   {(t('landing.ebookTeaser.toc', { returnObjects: true }) as { chapter: string; page: string }[]).map((item, i) => (
                     <div key={item.chapter} className="flex items-start gap-3 group cursor-default">
-                      <span className="text-xs font-mono text-green/50 w-5 shrink-0 mt-0.5 font-semibold">{String(i + 1).padStart(2, '0')}</span>
+                      {!isMalay && <span className="text-xs font-mono text-green/50 w-5 shrink-0 mt-0.5 font-semibold">{String(i + 1).padStart(2, '0')}</span>}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-baseline justify-between gap-3">
                           <span className="text-sm md:text-base text-amber-950/90 font-medium leading-snug group-hover:text-green transition-colors">
                             {item.chapter}
                           </span>
-                          <span className="text-[10px] font-mono text-amber-800/25 shrink-0">{item.page}</span>
+                          <span className="text-xs font-mono text-amber-900 shrink-0">{item.page}</span>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
-                <div className="absolute bottom-4 right-5 text-[10px] text-amber-800/15 font-mono">62 pages</div>
+                {!isMalay && <div className="absolute bottom-4 right-5 text-[10px] text-amber-800/15 font-mono">62 pages</div>}
 
                 {/* Binding effect */}
                 <div className="absolute top-1/2 -left-2.5 -translate-y-1/2 w-5 h-10 rounded-r-full bg-gradient-to-r from-amber-50/0 to-amber-50 hidden md:block" />
@@ -253,7 +257,7 @@ export default function LandingPage() {
           </ScrollReveal>
 
           <ScrollReveal className="text-center mt-5" delay={100}>
-            <Link to="/checkout" className="button-base button-primary gap-2 shadow-lg shadow-green/20 text-base px-8 py-3">
+            <Link to={checkoutUrl} className="button-base button-primary gap-2 shadow-lg shadow-green/20 text-base px-8 py-3">
               <BookOpen size={18} />
               {t('landing.ebookTeaser.cta')}
               <ArrowRight size={18} />
@@ -353,7 +357,7 @@ export default function LandingPage() {
                     {t('landing.price.subtitle')}
                   </p>
                   <Link
-                    to="/checkout"
+                    to={checkoutUrl}
                     className="button-base button-primary gap-2 shadow-lg shadow-green/20 self-start"
                   >
                     <BookOpen size={16} />

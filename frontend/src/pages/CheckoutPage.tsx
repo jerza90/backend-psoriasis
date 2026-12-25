@@ -1,33 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Lock, ArrowLeft, Mail, Download, AlertTriangle, Globe, MapPin, Banknote, Tag, Loader, CheckCircle2, XCircle } from 'lucide-react';
+import { Lock, ArrowLeft, Mail, Download, AlertTriangle, Banknote, Tag, Loader, CheckCircle2, XCircle } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Topbar from '../components/Topbar';
 import Footer from '../components/Footer';
+import { bmEbookPrice } from '../utils/bmEbookPrice';
 import { getApiBaseUrl } from '../config/apiBase';
 import { clearCheckoutDraft, readCheckoutDraft, saveCheckoutDraft } from '../utils/checkoutDraft';
 
 type ProductType = 'bm' | 'en';
 
-const SST_RATE = 0.08;
-const TRANSACTION_FEE = 1;
-
-function calcBmPrices() {
-  const base = 39;
-  const sst = base * SST_RATE;
-  const total = base + sst + TRANSACTION_FEE;
-  return {
-    price: `RM ${base}`,
-    original: 'RM 79',
-    total: `RM ${total.toFixed(2)}`,
-    surcharge: `SST 8% (RM ${sst.toFixed(2)}) + Fee (RM ${TRANSACTION_FEE}.00)`,
-    currency: 'RM',
-  };
-}
-
-const PRODUCTS: Record<ProductType, { price: string; original: string | null; total: string; surcharge: string | null; currency: string }> = {
-  bm: calcBmPrices(),
-  en: { price: '$27', original: '$67', total: '$28.50', surcharge: '$1.50', currency: '$' },
+const PRODUCTS = {
+  bm: bmEbookPrice,
+  en: { price: '$27', original: '$67', total: '$28.50', surcharge: '$1.50' },
 };
 
 export default function CheckoutPage() {
@@ -38,6 +23,7 @@ export default function CheckoutPage() {
   const [product, setProduct] = useState<ProductType>(
     edition === 'bm' ? edition : draft?.product ?? 'bm',
   );
+  const [showEditions, setShowEditions] = useState(false);
   const [email, setEmail] = useState(draft?.email ?? '');
   const [phone, setPhone] = useState(draft?.phone ?? '');
   const [name, setName] = useState(draft?.name ?? '');
@@ -160,67 +146,45 @@ export default function CheckoutPage() {
               </div>
             )}
 
-            {/* Product selector */}
-            <div className="grid grid-cols-2 gap-3 mb-6">
+            <div className="glass-card rounded-xl p-4 mb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="text-base font-bold">{productLabel}</p>
+                  <p className="text-sm text-muted">{product === 'bm' ? t('checkout.fpxPayment') : t('checkout.creditCard')}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm text-muted">{t('checkout.total')}</p>
+                  <p className="text-xl font-black text-green" aria-live="polite">{displayTotal}</p>
+                </div>
+              </div>
               <button
-                onClick={() => setProduct('bm')}
-                className={`relative rounded-xl p-4 text-left transition-all border-2 ${
-                  product === 'bm'
-                    ? 'border-green bg-green/5 shadow-[0_0_0_1px_rgba(42,157,143,0.15)]'
-                    : 'border-transparent bg-soft hover:bg-white/40'
-                }`}
+                type="button"
+                className="mt-3 min-h-8 text-sm font-semibold text-green underline underline-offset-4"
+                aria-expanded={showEditions}
+                aria-controls="checkout-editions"
+                onClick={() => setShowEditions(!showEditions)}
               >
-                <div className={`flex items-center gap-2 mb-2 ${product !== 'bm' ? 'opacity-50' : ''}`}>
-                  <span className="w-7 h-7 rounded-full bg-green/10 flex items-center justify-center">
-                    <MapPin size={14} className="text-green" />
-                  </span>
-                  <span className="text-sm font-bold">{t('checkout.bmLabel')}</span>
-                </div>
-                <div className={`flex items-baseline gap-2 ${product !== 'bm' ? 'opacity-50' : ''}`}>
-                  <p className="text-lg font-black text-green">{PRODUCTS.bm.price}</p>
-                  {PRODUCTS.bm.original && <p className="text-sm text-muted/40 line-through">{PRODUCTS.bm.original}</p>}
-                </div>
-                <p className={`text-[10px] text-muted/60 mt-0.5 ${product !== 'bm' ? 'opacity-50' : ''}`}>{t('checkout.bmDesc')} &middot; {t('checkout.bmSave')}</p>
-                <p className={`flex items-center gap-1 text-[10px] text-amber-600 mt-1 ${product !== 'bm' ? 'opacity-50' : ''}`}>
-                  <Banknote size={10} />
-                  {t('checkout.fpxPayment')}
-                </p>
-                {product === 'bm' && (
-                  <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-green flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                  </span>
-                )}
+                {t('checkout.changeEdition')}
               </button>
-
-              <button
-                onClick={() => setProduct('en')}
-                className={`relative rounded-xl p-4 text-left transition-all border-2 ${
-                  product === 'en'
-                    ? 'border-green bg-green/5 shadow-[0_0_0_1px_rgba(42,157,143,0.15)]'
-                    : 'border-transparent bg-soft hover:bg-white/40'
-                }`}
-              >
-                <div className={`flex items-center gap-2 mb-2 ${product !== 'en' ? 'opacity-50' : ''}`}>
-                  <span className="w-7 h-7 rounded-full bg-green/10 flex items-center justify-center">
-                    <Globe size={14} className="text-green" />
-                  </span>
-                  <span className="text-sm font-bold">{t('checkout.enLabel')}</span>
+              <div id="checkout-editions" hidden={!showEditions} className="mt-3">
+                <div className="grid grid-cols-2 gap-2">
+                  {(['bm', 'en'] as const).map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      aria-pressed={product === option}
+                      className={`rounded-lg border p-3 text-left text-sm ${product === option ? 'border-green bg-green/5' : 'border-white/30 bg-white/30'}`}
+                      onClick={() => {
+                        setProduct(option);
+                        setShowEditions(false);
+                      }}
+                    >
+                      <span className="block font-semibold">{t(option === 'bm' ? 'checkout.bmLabel' : 'checkout.enLabel')}</span>
+                      <span className="text-muted">{PRODUCTS[option].total}</span>
+                    </button>
+                  ))}
                 </div>
-                <div className={`flex items-baseline gap-2 ${product !== 'en' ? 'opacity-50' : ''}`}>
-                  <p className="text-lg font-black text-green">$27</p>
-                  <p className="text-sm text-muted/40 line-through">$67</p>
-                </div>
-                <p className={`text-[10px] text-muted/60 mt-0.5 ${product !== 'en' ? 'opacity-50' : ''}`}>{t('checkout.enDesc')} &middot; {t('checkout.enSave')}</p>
-                <p className={`flex items-center gap-1 text-[10px] text-muted/60 mt-1 ${product !== 'en' ? 'opacity-50' : ''}`}>
-                  <Lock size={10} />
-                  {t('checkout.creditCard')}
-                </p>
-                {product === 'en' && (
-                  <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-green flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                  </span>
-                )}
-              </button>
+              </div>
             </div>
 
             {/* Digital product notice */}
@@ -239,8 +203,10 @@ export default function CheckoutPage() {
                 <h2 className="font-bold text-sm text-muted uppercase tracking-widest mb-4">{t('checkout.deliveryInfo')}</h2>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.fullName')}</label>
+                    <label htmlFor="checkout-name" className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.fullName')}</label>
                     <input
+                      id="checkout-name"
+                      autoComplete="name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -251,8 +217,10 @@ export default function CheckoutPage() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.email')}</label>
+                      <label htmlFor="checkout-email" className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.email')}</label>
                       <input
+                        id="checkout-email"
+                        autoComplete="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -262,8 +230,10 @@ export default function CheckoutPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.phone')}</label>
+                      <label htmlFor="checkout-phone" className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.phone')}</label>
                       <input
+                        id="checkout-phone"
+                        aria-describedby="checkout-phone-hint"
                         type="tel"
                         inputMode="tel"
                         autoComplete="tel"
@@ -273,6 +243,7 @@ export default function CheckoutPage() {
                         required
                         className="w-full rounded-xl glass-input px-4 py-2.5 text-sm text-ink outline-none transition-all"
                       />
+                      <p id="checkout-phone-hint" className="mt-1 text-xs text-muted">{t('checkout.phoneHint')}</p>
                     </div>
                   </div>
                 </div>
@@ -284,10 +255,11 @@ export default function CheckoutPage() {
 
               {product === 'bm' && (
                 <div className="glass-card rounded-xl p-4 mb-4">
-                  <label className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.discountCode')}</label>
+                  <label htmlFor="checkout-discount" className="block text-xs text-muted font-semibold mb-1.5">{t('checkout.discountCode')}</label>
                   <div className="relative">
                     <Tag size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted/60" />
                     <input
+                      id="checkout-discount"
                       type="text"
                       value={discountCode}
                       onChange={(e) => {
@@ -346,7 +318,7 @@ export default function CheckoutPage() {
                 className="button-base button-primary gap-2 w-full justify-center shadow-lg shadow-green/20 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {product === 'bm' ? <Banknote size={18} /> : <Lock size={18} />}
-                {loading ? t('checkout.processing') : t('checkout.payNow')}
+                {loading ? t('checkout.processing') : `${t('checkout.payNow')} · ${displayTotal}`}
               </button>
               <p className="text-xs text-muted/50 text-center mt-3">
                   {product === 'bm' ? t('checkout.payViaFpx') : t('checkout.secureNotice')}
@@ -369,7 +341,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold truncate">{productLabel}</p>
-                  <p className="text-xs text-muted/60">{t('ebook.details.pages')}</p>
+                  <p className="text-xs text-muted/60">{t('checkout.pdfEdition')}</p>
                 </div>
                 <p className="text-sm font-bold">{displayPrice}</p>
               </div>

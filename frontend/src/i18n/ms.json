@@ -38,11 +38,11 @@
   },
   "landing": {
     "hero": {
-      "badge": "Bebas Psoriasis Sejak 2021",
-      "heading": "13 Tahun Berjuang Dengan Psoriasis — Dan Akhirnya Saya Bebas",
-      "subheading": "Badan kita tahu cara untuk sembuh. Saya buktikan sendiri — 90 hari, 100% alami, dan hasilnya!",
-      "ctaPrimary": "Dapatkan E-Book",
-      "ctaSecondary": "Lebih Lanjut",
+      "badge": "Kisah Kak Acha",
+      "heading": "13 Tahun Hidup Dengan Psoriasis",
+      "subheading": "Dalam e-buku Bahasa Malaysia ini, Kak Acha kongsi pengalaman peribadi tentang psoriasis, pemakanan dan rutin harian.",
+      "ctaPrimary": "Dapatkan E-Buku BM",
+      "ctaSecondary": "Lihat Contoh Halaman",
       "tags": [
         "Muat turun digital segera",
         "Utamakan pendidikan",
@@ -56,24 +56,24 @@
     },
     "learn": {
       "badge": "Apa yang ada di dalam",
-      "heading": "Tiga fasa menuju pemulihan",
+      "heading": "Apa yang Kak Acha kongsikan",
       "items": [
         {
-          "title": "🔥 Bermula",
-          "desc": "Bahagian yang tidak diberitahu oleh sesiapa. Apabila keadaan menjadi lebih teruk sebelum menjadi lebih baik. Kulit anda mengalami keradangan, badan anda melawan, dan kebanyakan orang menyerah kalah di sini. Saya akan membimbing anda melalui apa yang saya lalui dan bagaimana saya bertahan ketika ia terasa mustahil."
+          "title": "Pengalaman peribadi",
+          "desc": "Kak Acha berkongsi bagaimana psoriasis mempengaruhi kehidupan sehariannya."
         },
         {
-          "title": "🌱 Maju",
-          "desc": "Hari demi hari, perubahan mula kelihatan. Saya kongsikan diet tepat, rutin harian, dan perubahan gaya hidup yang membuat perbezaan — dan apa yang saya potong sepenuhnya."
+          "title": "Pemakanan dan rutin",
+          "desc": "Baca tentang perubahan pemakanan dan rutin yang Kak Acha cuba sepanjang pengalamannya."
         },
         {
-          "title": "🧘 Berkembang",
-          "desc": "Tidak perlu lagi bergantung pada krim steroid untuk berfungsi. Fasa ini tentang mengunci hasil, melindungi kulit anda jangka panjang, dan membina kehidupan di mana psoriasis tidak lagi mengawal anda."
+          "title": "Refleksi dan kisah pembaca",
+          "desc": "E-buku ini turut mengandungi refleksi Kak Acha dan kisah daripada pembaca."
         }
       ]
     },
     "quote": {
-      "text": "Proses sembuh ambil masa; ia proses yang panjang dan meletihkan. Adakala kita rasa nak menyerah kalah. Tapi bila kita jaga usus, kawal minda, dan disiplinkan pemakanan, kulit akan mula sembuh. Perubahan itu benar. Diri saya buktinya.",
+      "text": "Ada hari yang sangat meletihkan. Dalam e-buku ini, saya kongsi apa yang saya lalui dan perkara yang saya pelajari sepanjang perjalanan itu.",
       "author": "by Acachiaa"
     },
     "beforeAfter": {
@@ -125,14 +125,15 @@
       "badge": "Intip di dalam",
       "heading": "Apa yang anda akan pelajari dalam panduan ini",
       "toc": [
-        { "chapter": "Memahami Krisis Penyembuhan", "page": "ms 4" },
-        { "chapter": "Penjejak Pencetus Harian", "page": "ms 8" },
-        { "chapter": "Panduan Makanan & Keradangan", "page": "ms 12" },
-        { "chapter": "Rutin Pagi Saya", "page": "ms 18" },
-        { "chapter": "Pendidikan Suplemen", "page": "ms 22" },
-        { "chapter": "Perubahan Minda Yang Mengubah Segalanya", "page": "ms 24" },
-        { "chapter": "Garis Masa 90 Hari Kemajuan", "page": "ms 30" },
-        { "chapter": "Perlindungan Kulit Jangka Panjang", "page": "ms 42" }
+        {"chapter": "Pengenalan", "page": "01"},
+        {"chapter": "Bab 1 — Kaitan Psoriasis & “Leaky Gut”", "page": "04"},
+        {"chapter": "Bab 2 — Makanan & Keradangan", "page": "08"},
+        {"chapter": "Bab 3 — Protokol Pemakanan", "page": "24"},
+        {"chapter": "Bab 4 — Healing Crisis, Proses Penyembuhan", "page": "25"},
+        {"chapter": "Bab 5 — Tips Healing Crisis, Diets & Mindset Kak Acha", "page": "27"},
+        {"chapter": "Bab 6 — Suplemen", "page": "36"},
+        {"chapter": "Bab 7 — Testimoni, Kisah Kejayaan", "page": "42"},
+        {"chapter": "Akhir Kata", "page": "51"}
       ],
       "cta": "Dapatkan Segera"
     },
@@ -281,7 +282,7 @@
         },
         {
           "q": "Bagaimana saya dapatkan e-book selepas pembelian?",
-          "a": "Selepas membeli di Payhip, anda akan menerima pautan muat turun melalui e-mel."
+          "a": "Selepas bayaran disahkan, pautan muat turun PDF akan dihantar ke alamat e-mel yang anda masukkan semasa checkout."
         }
       ]
     },
@@ -299,10 +300,13 @@
     "namePlaceholder": "Nama anda",
     "email": "Alamat e-mel",
     "phone": "Nombor telefon",
+    "changeEdition": "Tukar edisi",
+    "phoneHint": "Nombor telefon diperlukan untuk memproses pesanan.",
+    "pdfEdition": "E-buku digital (PDF)",
     "phonePlaceholder": "012-345 6789",
     "digitalNotice": "Produk digital — penghantaran segera",
     "digitalDesc": "Tiada penghantaran fizikal. Anda akan terima PDF melalui e-mel selepas pembelian.",
-    "deliveryInfo": "Maklumat penghantaran",
+    "deliveryInfo": "Butiran pembelian",
     "emailDelivery": "PDF akan dihantar ke e-mel ini selepas pembayaran",
     "payment": "Pembayaran",
     "paymentPlaceholder": "Gerbang pembayaran akan muncul di sini",
@@ -378,7 +382,7 @@
         "items": [
           {
             "q": "Bagaimana saya muat turun e-book saya?",
-            "a": "Selepas membeli di Payhip, anda akan menerima pautan muat turun melalui e-mel. Untuk senarai semak percuma, masukkan e-mel anda di halaman senarai semak dan kami akan hantar pautan PDF."
+            "a": "Selepas bayaran disahkan, pautan muat turun PDF akan dihantar ke alamat e-mel yang anda masukkan semasa checkout."
           },
           {
             "q": "Saya tidak terima e-mel muat turun.",

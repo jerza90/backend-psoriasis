@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import i18n from './i18n/i18n';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import RouteScroll from './components/RouteScroll';
 import { AuthProvider } from './hooks/useAuth';
 import LandingPage from './pages/LandingPage';
 import AishaPage from './pages/AishaPage';
@@ -35,6 +36,7 @@ export default function App() {
     <AuthProvider>
       <div className="ocean-waves" aria-hidden />
       <BrowserRouter>
+        <RouteScroll />
         <Routes>
         <Route path="/" element={<LandingPage />} />
           <Route path="/story/aisha" element={<AishaPage />} />
